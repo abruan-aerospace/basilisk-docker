@@ -46,7 +46,8 @@ This repository removes that variable. Every collaborator, CI runner, and review
 
 | Release | Basilisk | Purpose |
 |---|---|---|
-| **v2.0.0** (current) | v2.12.2 ([`dad700e`](https://github.com/AVSLab/basilisk/commit/dad700e8af0c0219c5cf0f46666f792c0e7af8a0)) | Current Basilisk, pinned dependencies, CI-tested build |
+| **v2.0.1** (current) | v2.12.2 ([`dad700e`](https://github.com/AVSLab/basilisk/commit/dad700e8af0c0219c5cf0f46666f792c0e7af8a0)) | Current Basilisk, pinned dependencies, CI-tested build, prebuilt image |
+| [v2.0.0](https://github.com/abruan-aerospace/basilisk-docker/releases/tag/v2.0.0) | v2.12.2 (`dad700e`) | Superseded by v2.0.1; no longer builds from scratch because Ubuntu removed a pinned package |
 | [v1.0.0](https://github.com/abruan-aerospace/basilisk-docker/releases/tag/v1.0.0) | v2.10.2 ([`87cb411`](https://github.com/AVSLab/basilisk/commit/87cb4116e09694ddf6587f61a7f4196d2e720c43)) | Exact environment used for the companion paper |
 
 > **Reproducing the paper:** check out `v1.0.0`
@@ -71,6 +72,24 @@ Release history and change details are in [RELEASE_NOTES.md](RELEASE_NOTES.md).
 
 ## Quick Start
 
+### Use the prebuilt image
+
+Each release from v2.0.1 is published for `linux/amd64` and `linux/arm64`:
+
+```bash
+docker pull ghcr.io/abruan-aerospace/basilisk-docker:2.0.1
+docker run -it --rm -v "$PWD":/app/workspace ghcr.io/abruan-aerospace/basilisk-docker:2.0.1 bash
+```
+
+This opens a shell with your current folder mounted at `/app/workspace`.
+
+> If you only need to run Basilisk, the AVS Laboratory's
+> [official container images](https://avslab.github.io/basilisk/Build/containers.html)
+> are smaller and simpler. This image is for development: it includes the
+> Basilisk source and the full build toolchain.
+
+### Build from source
+
 ```bash
 git clone https://github.com/abruan-aerospace/basilisk-docker.git
 cd basilisk-docker
@@ -89,7 +108,7 @@ Open a shell in the running container:
 docker exec -it basilisk_gnc bash
 ```
 
-The first build compiles Basilisk from source and takes approximately 15–20 minutes. Subsequent builds reuse cached layers and are much faster.
+The first build compiles Basilisk from source and takes typically 20–40 minutes, depending on your machine and connection. Subsequent builds reuse cached layers and are much faster.
 
 ## Example Scenarios
 
@@ -142,6 +161,10 @@ Every push and pull request runs:
 
 See [`.github/workflows/ci.yml`](.github/workflows/ci.yml) for details.
 
+Publishing a release also builds and tests the image on `linux/amd64` and `linux/arm64`, then
+publishes it to GitHub Container Registry. See
+[`.github/workflows/publish.yml`](.github/workflows/publish.yml).
+
 ## Operational Notes
 
 - **Base image:** Ubuntu 26.04 LTS, Python 3.14
@@ -179,7 +202,7 @@ If you use this software, please cite the paper below. To reference a specific s
   author    = {Gupta, Anubhav},
   title     = {Basilisk and Docker for Reproducible {GN\&C} Simulation},
   year      = {2026},
-  version   = {2.0.0},
+  version   = {2.0.1},
   publisher = {Zenodo},
   doi       = {10.5281/zenodo.20132420},
   url       = {https://github.com/abruan-aerospace/basilisk-docker}

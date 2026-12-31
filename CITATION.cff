@@ -22,8 +22,8 @@ repository-code: "https://github.com/abruan-aerospace/basilisk-docker"
 license: MIT
 doi: "10.5281/zenodo.20132420"
 
-version: "2.0.0"
-date-released: "2026-11-16"
+version: "2.0.1"
+date-released: "2027-01-01"
 
 keywords:
   - Basilisk
