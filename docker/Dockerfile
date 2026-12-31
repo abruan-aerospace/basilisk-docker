@@ -8,7 +8,7 @@ FROM ubuntu:26.04@sha256:065aa8626841f16057b78b027b464cd59c4fac36c204c72dcbf48d6
 
 ARG BASILISK_TAG=v2.12.2
 ARG BASILISK_COMMIT=dad700e8af0c0219c5cf0f46666f792c0e7af8a0
-ARG IMAGE_VERSION=2.0.0
+ARG IMAGE_VERSION=2.0.1
 ARG DEPS=pinned
 
 LABEL org.opencontainers.image.title="Basilisk Docker"
@@ -26,7 +26,7 @@ ENV DEBIAN_FRONTEND=noninteractive \
 # System dependencies
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
-        git=1:2.53.0-1ubuntu1.1 \
+        git=1:2.53.0-1ubuntu1.2 \
         git-lfs=3.7.1-1 \
         build-essential=12.12ubuntu2.26.04.2 \
         python3=3.14.3-0ubuntu2 \

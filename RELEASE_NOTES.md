@@ -1,5 +1,19 @@
 # RELEASE NOTES
 
+### Version 2.0.1 (Jan 1, 2027)
+
+**Fixed**
+- Builds from scratch work again. Ubuntu replaced the pinned `git` package
+  (`1:2.53.0-1ubuntu1.1`), so the pin is now `1:2.53.0-1ubuntu1.2`.
+
+**Added**
+- Prebuilt images for `linux/amd64` and `linux/arm64` on GitHub Container
+  Registry: `ghcr.io/abruan-aerospace/basilisk-docker:2.0.1`.
+- Workflow that builds, tests and publishes the image with each release.
+
+The Basilisk, Python and pinned Python package versions are unchanged from v2.0.0.
+
+
 ### Version 2.0.0 (Nov 16, 2026)
 
 **Breaking changes**
