@@ -46,7 +46,7 @@ This repository removes that variable. Every collaborator, CI runner, and review
 
 | Release | Basilisk | Purpose |
 |---|---|---|
-| **v2.0.1** (current) | v2.12.2 ([`dad700e`](https://github.com/AVSLab/basilisk/commit/dad700e8af0c0219c5cf0f46666f792c0e7af8a0)) | Current Basilisk, pinned dependencies, CI-tested build, prebuilt image |
+| [**v2.0.1**](https://github.com/abruan-aerospace/basilisk-docker/releases/tag/v2.0.1) (current) | v2.12.2 ([`dad700e`](https://github.com/AVSLab/basilisk/commit/dad700e8af0c0219c5cf0f46666f792c0e7af8a0)) | Recommended release: pinned dependencies, CI-tested build, prebuilt image |
 | [v2.0.0](https://github.com/abruan-aerospace/basilisk-docker/releases/tag/v2.0.0) | v2.12.2 (`dad700e`) | Superseded by v2.0.1; no longer builds from scratch because Ubuntu removed a pinned package |
 | [v1.0.0](https://github.com/abruan-aerospace/basilisk-docker/releases/tag/v1.0.0) | v2.10.2 ([`87cb411`](https://github.com/AVSLab/basilisk/commit/87cb4116e09694ddf6587f61a7f4196d2e720c43)) | Exact environment used for the companion paper |
 
